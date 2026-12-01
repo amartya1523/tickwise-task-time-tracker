@@ -17,6 +17,8 @@ services:
         fromDatabase:
           name: tickwise-db
           property: connectionString
+      - key: SEED_DEMO
+        value: "true"
       - key: GROQ_API_KEY
         sync: false
 
