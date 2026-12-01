@@ -91,6 +91,7 @@ describe('time tracking', () => {
 
     const t = await agent.get(`/api/tasks/${task.id}`);
     expect(t.body.task.totalSeconds).toBe(5400);
+    expect(t.body.task.finishedSeconds).toBe(5400);
 
     const edited = await agent
       .patch(`/api/time-logs/${created.body.log.id}`)
