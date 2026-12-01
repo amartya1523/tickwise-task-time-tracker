@@ -16,7 +16,11 @@ export async function createDb({ url = '', dataDir, memory = false } = {}) {
 
   if (url) {
     const { default: pg } = await import('pg');
-    const needsSsl = !/localhost|127\.0\.0\.1/.test(url) && !url.includes('sslmode=disable');
+    // Hosted Postgres wants TLS on public hostnames; local and private-network
+    // hosts (no dot, e.g. Render's internal "dpg-xxxx-a") do not.
+    const { hostname } = new URL(url);
+    const needsSsl =
+      hostname.includes('.') && !/^(localhost|127\.0\.0\.1)$/.test(hostname) && !url.includes('sslmode=disable');
     const pool = new pg.Pool({
       connectionString: url,
       ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
