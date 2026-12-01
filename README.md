@@ -15,7 +15,7 @@ A full-stack task and time tracking app with natural-language task entry, a real
 ![Tests](https://img.shields.io/badge/API%20tests-29%20passing-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**[Live demo](LIVE_URL_PLACEHOLDER)** · [Features](#features) · [Run locally](#run-locally) · [API](#api-reference) · [Architecture](#architecture)
+**[Live demo](https://tickwise.onrender.com)** · [Features](#features) · [Run locally](#run-locally) · [API](#api-reference) · [Architecture](#architecture)
 
 </div>
 
@@ -25,7 +25,7 @@ A full-stack task and time tracking app with natural-language task entry, a real
 
 | | |
 | --- | --- |
-| **Live app** | LIVE_URL_PLACEHOLDER |
+| **Live app** | https://tickwise.onrender.com |
 | **Test account** | `demo@tickwise.app` / `demo1234` |
 | **What's in it** | 7 tasks and a week of tracked sessions, so the summary and chart are already filled in |
 
