@@ -14,6 +14,10 @@ const TASK_COLUMNS = `
     SELECT SUM(EXTRACT(EPOCH FROM (COALESCE(l.ended_at, now()) - l.started_at)))
     FROM time_logs l WHERE l.task_id = t.id
   ), 0)::int AS "totalSeconds",
+  COALESCE((
+    SELECT SUM(EXTRACT(EPOCH FROM (l.ended_at - l.started_at)))
+    FROM time_logs l WHERE l.task_id = t.id AND l.ended_at IS NOT NULL
+  ), 0)::int AS "finishedSeconds",
   EXISTS (
     SELECT 1 FROM time_logs l WHERE l.task_id = t.id AND l.ended_at IS NULL
   ) AS "isTracking"`;
